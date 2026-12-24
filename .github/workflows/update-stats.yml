@@ -55,14 +55,23 @@ jobs:
       - name: Validate generated SVG assets
         run: |
           python - <<'PY'
+          import json
+
           from pathlib import Path
           from xml.etree import ElementTree
+
+          config = json.loads(
+              Path("config/projects.json").read_text(
+                  encoding="utf-8"
+              )
+          )
 
           files = [
               "stats.svg",
               "activity.svg",
               "languages.svg",
-              "projects.svg",
+              "projects-header.svg",
+              "projects-footer.svg",
               "processes.svg",
               "repositories.svg",
               "recent-activity.svg",
@@ -71,10 +80,19 @@ jobs:
               "live-status.svg"
           ]
 
+          for project in config["projects"]:
+              files.append(
+                  f"project-{project['id']}.svg"
+              )
+
           for filename in files:
               path = Path("assets") / filename
+
               ElementTree.parse(path)
+
               print(f"[OK] Validated {filename}")
+
+          print(f"[OK] Validated {len(files)} SVG assets")
           PY
 
       - name: Commit updated profile assets
@@ -86,7 +104,10 @@ jobs:
           git add assets/activity.svg
           git add assets/languages.svg
 
-          git add assets/projects.svg
+          git add assets/projects-header.svg
+          git add assets/project-*.svg
+          git add assets/projects-footer.svg
+
           git add assets/processes.svg
           git add assets/repositories.svg
           git add assets/recent-activity.svg

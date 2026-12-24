@@ -18,19 +18,14 @@ from github_api import (
 )
 
 
-# ============================================================
-# Configuration
-# ============================================================
 
+# Configuration
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
 CONFIG = ROOT / "config" / "projects.json"
 
 NOW = datetime.now(timezone.utc)
-
-UPDATED = NOW.strftime(
-    "%Y-%m-%d %H:%M UTC"
-)
+UPDATED = NOW.strftime("%Y-%m-%d %H:%M UTC")
 
 PROFILE_REPOSITORY = f"{USERNAME}/{USERNAME}"
 
@@ -52,11 +47,19 @@ FONT = "Consolas, 'Courier New', monospace"
 
 WARNINGS = []
 
+# Project lifecycle colors are independent of GitHub activity.
+STAGE_COLORS = {
+    "DEVELOPMENT": PRIMARY,
+    "MAINTENANCE": YELLOW,
+    "TEAM PROJECT": BLUE,
+    "RELEASED": PRIMARY,
+    "PLANNED": MUTED,
+    "ARCHIVED": MUTED
+}
 
-# ============================================================
+
+
 # Utility functions
-# ============================================================
-
 # Escape dynamic text before inserting it into SVG markup.
 def xml(value):
     return escape(str(value))
@@ -78,9 +81,16 @@ def parse_date(value):
         return None
 
     try:
-        return datetime.fromisoformat(
+        timestamp = datetime.fromisoformat(
             value.replace("Z", "+00:00")
         )
+
+        if timestamp.tzinfo is None:
+            timestamp = timestamp.replace(
+                tzinfo=timezone.utc
+            )
+
+        return timestamp
 
     except ValueError:
         return None
@@ -120,7 +130,7 @@ def relative_date(value):
     return f"{seconds // 86400}d ago"
 
 
-# Execute an optional API request without stopping all generation.
+# Execute optional API requests without stopping generation.
 def safe_request(function, *args, default=None):
     try:
         return function(*args)
@@ -137,19 +147,14 @@ def safe_request(function, *args, default=None):
 
 # Load project configuration.
 def load_config():
-    with CONFIG.open(
-        "r",
-        encoding="utf-8"
-    ) as file:
+    with CONFIG.open("r", encoding="utf-8") as file:
         return json.load(file)
 
 
-# ============================================================
-# SVG rendering helpers
-# ============================================================
 
-# Create the common terminal window and command header.
-def svg_start(height, command, title):
+# SVG rendering helpers
+# Create an SVG document with a terminal background.
+def svg_document(height, title):
     return f"""
 <svg xmlns="http://www.w3.org/2000/svg"
      width="{WIDTH}"
@@ -159,7 +164,7 @@ def svg_start(height, command, title):
     <title>{xml(title)}</title>
 
     <rect x="1" y="1"
-          width="798"
+          width="{WIDTH - 2}"
           height="{height - 2}"
           rx="10"
           fill="{BACKGROUND}"
@@ -167,7 +172,14 @@ def svg_start(height, command, title):
 
     <g font-family="{FONT}"
        font-size="13">
+"""
 
+
+# Create a terminal window with a command header.
+def svg_start(height, command, title):
+    svg = svg_document(height, title)
+
+    svg += f"""
         <text x="26" y="30" fill="{PRIMARY}">
             {xml(USERNAME.lower())}@github:~$
             <tspan fill="{TEXT}">{xml(command)}</tspan>
@@ -177,8 +189,10 @@ def svg_start(height, command, title):
               stroke="{BORDER}"/>
 """
 
+    return svg
 
-# Close the terminal window.
+
+# Close the SVG document.
 def svg_end():
     return """
     </g>
@@ -265,6 +279,21 @@ def svg_empty(y, message):
     )
 
 
+# Render a terminal folder icon.
+def svg_folder(x, y):
+    return f"""
+    <g transform="translate({x} {y})"
+       stroke="{PRIMARY}"
+       stroke-width="1.5"
+       stroke-linejoin="round"
+       fill="none">
+
+        <path d="M0 7 V0 H11 L16 5 H29 V22 H0 Z"/>
+
+    </g>
+"""
+
+
 # Validate XML before writing an SVG file.
 def save_svg(filename, content):
     ElementTree.fromstring(content)
@@ -290,10 +319,8 @@ def save_svg(filename, content):
     print(f"[OK] Generated {filename}")
 
 
-# ============================================================
-# Project activity
-# ============================================================
 
+# Project activity
 # Determine repository activity using the last push timestamp.
 def calculate_status(repository, thresholds):
     if repository is None:
@@ -336,7 +363,7 @@ def calculate_status(repository, thresholds):
     return "INACTIVE", YELLOW
 
 
-# Collect public repository data for every configured project.
+# Collect public repository data for configured projects.
 def collect_projects(config):
     projects = []
 
@@ -348,9 +375,7 @@ def collect_projects(config):
     for source in config["projects"]:
         project = dict(source)
 
-        repository_name = project.get(
-            "repository"
-        )
+        repository_name = project.get("repository")
 
         repository = None
         release = None
@@ -362,8 +387,12 @@ def collect_projects(config):
                 repository_name
             )
 
-        # Only retrieve additional metadata after confirming
-        # that the repository is public.
+        # Never publish metadata from private repositories.
+        if repository is not None:
+            if repository.get("private", False):
+                repository = None
+
+        # Retrieve release information only for public repositories.
         if repository is not None:
             release = safe_request(
                 fetch_latest_release,
@@ -396,8 +425,9 @@ def collect_projects(config):
             thresholds
         )
 
+        # Projects without a public repository are not inactive.
         if not repository_name:
-            status = "NOT LINKED"
+            status = "UNMONITORED"
             color = MUTED
 
         project["repository_data"] = repository
@@ -412,13 +442,11 @@ def collect_projects(config):
     return projects
 
 
-# ============================================================
-# Project portfolio
-# ============================================================
 
-# Generate the dynamic project directory.
-def generate_projects_svg(projects):
-    height = 128 + len(projects) * 112
+# Project portfolio
+# Generate the shared project directory header.
+def generate_projects_header_svg(projects):
+    height = 88
 
     svg = svg_start(
         height,
@@ -428,101 +456,10 @@ def generate_projects_svg(projects):
 
     svg += svg_text(
         26,
-        68,
+        70,
         f"total {len(projects)} directories",
-        MUTED
-    )
-
-    for index, project in enumerate(projects):
-        y = 85 + index * 112
-
-        svg += svg_card(
-            26,
-            y,
-            748,
-            100
-        )
-
-        # Terminal folder icon.
-        svg += f"""
-        <g transform="translate(42 {y + 12})"
-           stroke="{PRIMARY}"
-           stroke-width="1.5"
-           stroke-linejoin="round"
-           fill="none">
-
-            <path d="M0 7 V0 H11 L16 5 H29 V22 H0 Z"/>
-        </g>
-"""
-
-        svg += svg_text(
-            84,
-            y + 29,
-            truncate(project["name"], 40),
-            PRIMARY,
-            16,
-            "bold"
-        )
-
-        svg += svg_text(
-            756,
-            y + 26,
-            project["category"],
-            MUTED,
-            10,
-            anchor="end"
-        )
-
-        svg += svg_text(
-            42,
-            y + 53,
-            truncate(
-                project["description"],
-                90
-            )
-        )
-
-        svg += svg_text(
-            42,
-            y + 75,
-            "STACK: " + project["stack"],
-            MUTED,
-            11
-        )
-
-        svg += svg_text(
-            42,
-            y + 91,
-            "STAGE: " + project["stage"],
-            MUTED,
-            10
-        )
-
-        svg += svg_text(
-            756,
-            y + 73,
-            "VERSION: " + truncate(
-                project["version"],
-                25
-            ),
-            BLUE,
-            11,
-            anchor="end"
-        )
-
-        svg += svg_text(
-            756,
-            y + 91,
-            project["status"],
-            project["status_color"],
-            10,
-            "bold",
-            "end"
-        )
-
-    svg += svg_footer(
-        height,
-        "[ OK ] Project index loaded."
+        MUTED,
+        12
     )
 
     svg += svg_end()
@@ -530,16 +467,201 @@ def generate_projects_svg(projects):
     return svg
 
 
-# ============================================================
-# HTOP-inspired project monitor
-# ============================================================
+# Generate an independent project card.
+def generate_project_card_svg(project):
+    height = 116
 
+    stage = project["stage"]
+
+    stage_color = STAGE_COLORS.get(
+        stage,
+        MUTED
+    )
+
+    version = project.get("version")
+
+    has_version = bool(
+        version and version != "N/A"
+    )
+
+    repository = project.get(
+        "repository_data"
+    )
+
+    has_repository = repository is not None
+
+    svg = svg_document(
+        height,
+        project["name"]
+    )
+
+    # Main project card.
+    svg += svg_card(
+        26,
+        7,
+        748,
+        102
+    )
+
+    # Folder icon.
+    svg += svg_folder(42, 20)
+
+    # Project name.
+    svg += svg_text(
+        84,
+        36,
+        truncate(project["name"], 40),
+        PRIMARY,
+        16,
+        "bold"
+    )
+
+    # Project category.
+    svg += svg_text(
+        756,
+        33,
+        project["category"],
+        MUTED,
+        10,
+        anchor="end"
+    )
+
+    # Project description.
+    svg += svg_text(
+        42,
+        60,
+        truncate(project["description"], 90),
+        TEXT,
+        13
+    )
+
+    # Technology stack.
+    svg += svg_text(
+        42,
+        81,
+        "STACK: " + project["stack"],
+        MUTED,
+        11
+    )
+
+    # Project lifecycle stage.
+    svg += svg_text(
+        42,
+        99,
+        stage,
+        stage_color,
+        11,
+        "bold"
+    )
+
+    # Do not display missing versions.
+    if has_version:
+        svg += svg_text(
+            756,
+            81,
+            "VERSION: " + truncate(version, 25),
+            BLUE,
+            11,
+            anchor="end"
+        )
+
+    # The entire SVG is linked from README.md.
+    if has_repository:
+        svg += svg_text(
+            756,
+            99,
+            "[ OPEN REPOSITORY ]",
+            PRIMARY,
+            11,
+            "bold",
+            "end"
+        )
+
+    svg += svg_end()
+
+    return svg
+
+
+# Generate the shared project directory footer.
+def generate_projects_footer_svg(projects):
+    height = 58
+
+    linked = sum(
+        project["repository_data"] is not None
+        for project in projects
+    )
+
+    svg = svg_document(
+        height,
+        "Project directory summary"
+    )
+
+    svg += svg_line(12)
+
+    message = (
+        f"[ OK ] {len(projects)} projects indexed"
+        f" / {linked} public repositories"
+    )
+
+    svg += svg_text(
+        26,
+        34,
+        message,
+        MUTED,
+        11
+    )
+
+    svg += svg_text(
+        774,
+        34,
+        UPDATED,
+        MUTED,
+        10,
+        anchor="end"
+    )
+
+    svg += svg_end()
+
+    return svg
+
+
+# Generate all independent project portfolio assets.
+def generate_project_assets(projects):
+    assets = {}
+
+    assets["projects-header.svg"] = (
+        generate_projects_header_svg(projects)
+    )
+
+    for project in projects:
+        project_id = project["id"]
+
+        filename = f"project-{project_id}.svg"
+
+        assets[filename] = (
+            generate_project_card_svg(project)
+        )
+
+    assets["projects-footer.svg"] = (
+        generate_projects_footer_svg(projects)
+    )
+
+    return assets
+
+
+
+# HTOP-inspired project monitor
 # Generate the dynamic project process table.
 def generate_processes_svg(projects):
     height = 224 + len(projects) * 32
 
     active = sum(
         project["status"] == "ACTIVE"
+        for project in projects
+    )
+
+    monitored = sum(
+        project["repository_data"] is not None
         for project in projects
     )
 
@@ -552,7 +674,11 @@ def generate_processes_svg(projects):
     svg += svg_text(
         26,
         70,
-        f"Tasks: {len(projects)} | Active: {active}",
+        (
+            f"Tasks: {len(projects)}"
+            f" | Monitored: {monitored}"
+            f" | Active: {active}"
+        ),
         MUTED
     )
 
@@ -600,9 +726,12 @@ def generate_processes_svg(projects):
         pushed_at = None
 
         if repository:
-            pushed_at = repository.get(
-                "pushed_at"
-            )
+            pushed_at = repository.get("pushed_at")
+
+        stage_color = STAGE_COLORS.get(
+            project["stage"],
+            MUTED
+        )
 
         svg += svg_text(
             40,
@@ -615,10 +744,7 @@ def generate_processes_svg(projects):
         svg += svg_text(
             98,
             y + 18,
-            truncate(
-                project["process"],
-                26
-            ),
+            truncate(project["process"], 26),
             TEXT,
             11
         )
@@ -627,14 +753,19 @@ def generate_processes_svg(projects):
             310,
             y + 18,
             project["stage"],
-            MUTED,
+            stage_color,
             11
         )
+
+        last_push = "-"
+
+        if pushed_at:
+            last_push = relative_date(pushed_at)
 
         svg += svg_text(
             475,
             y + 18,
-            relative_date(pushed_at),
+            last_push,
             MUTED,
             11
         )
@@ -690,11 +821,9 @@ def generate_processes_svg(projects):
     return svg
 
 
-# ============================================================
-# Repository statistics
-# ============================================================
 
-# Combine public owned repositories with linked public projects.
+# Repository statistics
+# Combine public owned repositories with linked projects.
 def collect_repositories(projects):
     repositories = safe_request(
         fetch_public_repositories,
@@ -705,6 +834,9 @@ def collect_repositories(projects):
 
     if repositories is not None:
         for repository in repositories:
+            if repository.get("private", False):
+                continue
+
             full_name = repository["full_name"]
 
             if full_name.lower() == PROFILE_REPOSITORY.lower():
@@ -737,8 +869,8 @@ def collect_repositories(projects):
     return result
 
 
-# Generate repository statistics for the eight most recently
-# updated public repositories.
+# Generate statistics for the eight most recently updated
+# public repositories.
 def generate_repositories_svg(repositories):
     visible = repositories[:8]
 
@@ -756,7 +888,10 @@ def generate_repositories_svg(repositories):
     svg += svg_text(
         26,
         68,
-        f"PUBLIC REPOSITORIES | Showing {len(visible)} of {len(repositories)}",
+        (
+            "PUBLIC REPOSITORIES | "
+            f"Showing {len(visible)} of {len(repositories)}"
+        ),
         MUTED,
         11
     )
@@ -793,9 +928,7 @@ def generate_repositories_svg(repositories):
             0
         )
 
-        language = repository.get(
-            "language"
-        ) or "N/A"
+        language = repository.get("language") or "N/A"
 
         svg += svg_card(
             26,
@@ -857,10 +990,8 @@ def generate_repositories_svg(repositories):
     return svg
 
 
-# ============================================================
-# Recent public activity
-# ============================================================
 
+# Recent public activity
 # Convert supported GitHub events into displayable entries.
 def describe_event(event):
     event_type = event.get("type")
@@ -871,7 +1002,11 @@ def describe_event(event):
     )
 
     if event_type == "PushEvent":
-        return "PUSH", "Repository updated", PRIMARY
+        return (
+            "PUSH",
+            "Repository updated",
+            PRIMARY
+        )
 
     if event_type == "PullRequestEvent":
         action = payload.get(
@@ -879,10 +1014,7 @@ def describe_event(event):
             "updated"
         )
 
-        number = payload.get(
-            "number",
-            ""
-        )
+        number = payload.get("number", "")
 
         return (
             "PULL REQUEST",
@@ -891,15 +1023,9 @@ def describe_event(event):
         )
 
     if event_type == "IssuesEvent":
-        issue = payload.get(
-            "issue",
-            {}
-        )
+        issue = payload.get("issue", {})
 
-        number = issue.get(
-            "number",
-            ""
-        )
+        number = issue.get("number", "")
 
         action = payload.get(
             "action",
@@ -920,15 +1046,9 @@ def describe_event(event):
         )
 
     if event_type == "ReleaseEvent":
-        release = payload.get(
-            "release",
-            {}
-        )
+        release = payload.get("release", {})
 
-        tag = release.get(
-            "tag_name",
-            ""
-        )
+        tag = release.get("tag_name", "")
 
         return (
             "RELEASE",
@@ -972,7 +1092,7 @@ def describe_event(event):
     return None
 
 
-# Generate the recent GitHub activity log.
+# Generate the recent public GitHub activity log.
 def generate_recent_activity_svg():
     events = safe_request(
         fetch_public_activity,
@@ -983,6 +1103,9 @@ def generate_recent_activity_svg():
 
     if events is not None:
         for event in events:
+            if event.get("public") is False:
+                continue
+
             repository = event.get(
                 "repo",
                 {}
@@ -1069,9 +1192,7 @@ def generate_recent_activity_svg():
         svg += svg_text(
             756,
             y + 21,
-            relative_date(
-                entry["created_at"]
-            ),
+            relative_date(entry["created_at"]),
             MUTED,
             11,
             anchor="end"
@@ -1101,13 +1222,25 @@ def generate_recent_activity_svg():
     return svg
 
 
-# ============================================================
-# Project versions and releases
-# ============================================================
 
-# Generate a list of project versions and stable releases.
+# Project versions and releases
+# Generate a list of known project versions and releases.
 def generate_releases_svg(projects):
-    height = 132 + len(projects) * 68
+    visible = []
+
+    # Do not display projects without version information.
+    for project in projects:
+        version = project.get("version")
+
+        if not version or version == "N/A":
+            continue
+
+        visible.append(project)
+
+    height = 132 + max(
+        1,
+        len(visible)
+    ) * 68
 
     svg = svg_start(
         height,
@@ -1123,7 +1256,13 @@ def generate_releases_svg(projects):
         11
     )
 
-    for index, project in enumerate(projects):
+    if not visible:
+        svg += svg_empty(
+            82,
+            "No published versions available."
+        )
+
+    for index, project in enumerate(visible):
         y = 82 + index * 68
 
         release = project.get("release")
@@ -1158,18 +1297,13 @@ def generate_releases_svg(projects):
         )
 
         if release:
-            name = release.get(
-                "name"
-            ) or version
+            name = release.get("name") or version
 
             published = format_date(
                 release.get("published_at")
             )
 
-            details = truncate(
-                name,
-                60
-            )
+            details = truncate(name, 60)
 
             metadata = f"RELEASE / {published}"
 
@@ -1181,13 +1315,9 @@ def generate_releases_svg(projects):
             details = "Manually configured version"
             metadata = "LOCAL"
 
-        elif project["repository_data"] is None:
-            details = "Public release data unavailable"
-            metadata = "N/A"
-
         else:
-            details = "No version data available"
-            metadata = "N/A"
+            details = "Project version"
+            metadata = "VERSION"
 
         svg += svg_text(
             42,
@@ -1216,10 +1346,8 @@ def generate_releases_svg(projects):
     return svg
 
 
-# ============================================================
-# CI/CD monitoring
-# ============================================================
 
+# CI/CD monitoring
 # Convert GitHub workflow states into terminal status labels.
 def workflow_status(run):
     status = run.get("status")
@@ -1266,21 +1394,13 @@ def collect_ci_status(projects):
     for project in projects:
         repository = project["repository_data"]
 
+        # Projects without public repositories are not monitored.
         if repository is None:
-            entries.append({
-                "project": project["name"],
-                "workflow": "Public data unavailable",
-                "status": "N/A",
-                "color": MUTED
-            })
-
             continue
 
         full_name = repository["full_name"]
 
-        branch = repository.get(
-            "default_branch"
-        )
+        branch = repository.get("default_branch")
 
         runs = safe_request(
             fetch_workflow_runs,
@@ -1289,24 +1409,11 @@ def collect_ci_status(projects):
             default=None
         )
 
+        # Do not generate placeholder rows for unavailable data.
         if runs is None:
-            entries.append({
-                "project": project["name"],
-                "workflow": "Workflow API unavailable",
-                "status": "N/A",
-                "color": MUTED
-            })
-
             continue
 
         if not runs:
-            entries.append({
-                "project": project["name"],
-                "workflow": "Default branch",
-                "status": "NO RUNS",
-                "color": MUTED
-            })
-
             continue
 
         # Keep only the newest run of each workflow.
@@ -1321,9 +1428,7 @@ def collect_ci_status(projects):
         latest = {}
 
         for run in runs:
-            workflow_id = run.get(
-                "workflow_id"
-            )
+            workflow_id = run.get("workflow_id")
 
             if workflow_id is None:
                 continue
@@ -1337,10 +1442,7 @@ def collect_ci_status(projects):
 
             entries.append({
                 "project": project["name"],
-                "workflow": run.get(
-                    "name",
-                    "Workflow"
-                ),
+                "workflow": run.get("name", "Workflow"),
                 "status": status,
                 "color": color
             })
@@ -1372,7 +1474,7 @@ def generate_ci_svg(entries):
     if not entries:
         svg += svg_empty(
             82,
-            "No workflow data available."
+            "No public workflow runs available."
         )
 
     for index, entry in enumerate(entries):
@@ -1388,10 +1490,7 @@ def generate_ci_svg(entries):
         svg += svg_text(
             42,
             y + 18,
-            truncate(
-                entry["project"],
-                60
-            ),
+            truncate(entry["project"], 60),
             TEXT,
             12,
             "bold"
@@ -1400,10 +1499,7 @@ def generate_ci_svg(entries):
         svg += svg_text(
             42,
             y + 35,
-            truncate(
-                entry["workflow"],
-                75
-            ),
+            truncate(entry["workflow"], 75),
             MUTED,
             11
         )
@@ -1435,10 +1531,8 @@ def generate_ci_svg(entries):
     return svg
 
 
-# ============================================================
-# Animated terminal status
-# ============================================================
 
+# Animated terminal status
 # Generate an animated terminal status indicator.
 def generate_live_status_svg(projects, repositories):
     height = 180
@@ -1509,7 +1603,7 @@ def generate_live_status_svg(projects, repositories):
 
     counters = [
         ("PROJECTS", len(projects)),
-        ("LINKED", linked),
+        ("MONITORED", linked),
         ("ACTIVE", active),
         ("PUBLIC REPOS", len(repositories))
     ]
@@ -1554,10 +1648,8 @@ def generate_live_status_svg(projects, repositories):
     return svg
 
 
-# ============================================================
-# Application entry point
-# ============================================================
 
+# Application entry point
 def main():
     print("[INFO] Starting Live Terminal generator")
 
@@ -1581,11 +1673,11 @@ def main():
 
     print("[INFO] Rendering SVG assets")
 
-    assets = {
-        "projects.svg": generate_projects_svg(
-            projects
-        ),
+    # Generate independent project portfolio cards.
+    assets = generate_project_assets(projects)
 
+    # Generate the remaining Live Terminal components.
+    assets.update({
         "processes.svg": generate_processes_svg(
             projects
         ),
@@ -1603,7 +1695,7 @@ def main():
         "ci-status.svg": generate_ci_svg(
             ci_entries
         )
-    }
+    })
 
     # Generate the status indicator last so that it includes
     # warnings produced by the other API requests.
@@ -1616,6 +1708,7 @@ def main():
     for content in assets.values():
         ElementTree.fromstring(content)
 
+    # Save validated SVG documents.
     for filename, content in assets.items():
         save_svg(
             filename,
