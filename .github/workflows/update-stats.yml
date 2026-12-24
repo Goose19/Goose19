@@ -1,9 +1,9 @@
-
 name: Update profile statistics
 
 on:
   schedule:
     - cron: "0 3 * * *"
+
   workflow_dispatch:
 
 permissions:
@@ -17,6 +17,8 @@ jobs:
   update-stats:
     runs-on: ubuntu-latest
 
+    timeout-minutes: 10
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -26,13 +28,56 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Validate Python scripts
+        run: |
+          python -m py_compile scripts/generate_stats.py
+          python -m py_compile scripts/github_api.py
+          python -m py_compile scripts/generate_live.py
+
+      - name: Validate project configuration
+        run: |
+          python -m json.tool config/projects.json > /dev/null
+
       - name: Generate statistics
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROFILE_USERNAME: ${{ github.repository_owner }}
-        run: python scripts/generate_stats.py
+        run: |
+          python scripts/generate_stats.py
 
-      - name: Commit updated statistics
+      - name: Generate Live Terminal
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USERNAME: ${{ github.repository_owner }}
+        run: |
+          python scripts/generate_live.py
+
+      - name: Validate generated SVG assets
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree
+
+          files = [
+              "stats.svg",
+              "activity.svg",
+              "languages.svg",
+              "projects.svg",
+              "processes.svg",
+              "repositories.svg",
+              "recent-activity.svg",
+              "releases.svg",
+              "ci-status.svg",
+              "live-status.svg"
+          ]
+
+          for filename in files:
+              path = Path("assets") / filename
+              ElementTree.parse(path)
+              print(f"[OK] Validated {filename}")
+          PY
+
+      - name: Commit updated profile assets
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -41,9 +86,17 @@ jobs:
           git add assets/activity.svg
           git add assets/languages.svg
 
+          git add assets/projects.svg
+          git add assets/processes.svg
+          git add assets/repositories.svg
+          git add assets/recent-activity.svg
+          git add assets/releases.svg
+          git add assets/ci-status.svg
+          git add assets/live-status.svg
+
           if git diff --cached --quiet; then
             echo "No changes detected."
           else
-            git commit -m "chore(profile): update statistics"
+            git commit -m "chore(profile): update live terminal assets"
             git push
           fi

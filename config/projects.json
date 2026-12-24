@@ -1,0 +1,56 @@
+{
+    "activity_thresholds": {
+        "active_days": 7,
+        "inactive_days": 30
+    },
+    "projects": [
+        {
+            "id": "pws",
+            "name": "Paradox Writer Studio",
+            "process": "ParadoxWriterStudio",
+            "category": "DESKTOP",
+            "type": "Desktop",
+            "description": "Desktop writing and worldbuilding environment",
+            "stack": "C++ / WinUI 3",
+            "stage": "DEVELOPMENT",
+            "repository": null,
+            "version": null
+        },
+        {
+            "id": "party-codex",
+            "name": "Party Codex",
+            "process": "PartyCodex",
+            "category": "DESKTOP / WEB",
+            "type": "Desktop / Web",
+            "description": "Tabletop RPG campaign management system",
+            "stack": "React / TypeScript / Tauri",
+            "stage": "DEVELOPMENT",
+            "repository": null,
+            "version": null
+        },
+        {
+            "id": "medieval-map-generator",
+            "name": "Medieval Map Generator",
+            "process": "MedievalMapGenerator",
+            "category": "OPEN SOURCE",
+            "type": "Utility",
+            "description": "Procedural fantasy map generation",
+            "stack": "Python",
+            "stage": "MAINTENANCE",
+            "repository": "Goose19/Medieval-Map-Generator",
+            "version": null
+        },
+        {
+            "id": "cyberpolygon",
+            "name": "Cyberpolygon",
+            "process": "Cyberpolygon",
+            "category": "TEAM PROJECT",
+            "type": "Infrastructure",
+            "description": "Cybersecurity training infrastructure",
+            "stack": "Docker / Incus / Vagrant",
+            "stage": "TEAM PROJECT",
+            "repository": null,
+            "version": null
+        }
+    ]
+}
