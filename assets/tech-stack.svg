@@ -1,0 +1,56 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="800" height="300" viewBox="0 0 800 300">
+
+  <rect x="1" y="1" width="798" height="298"
+        rx="10" fill="#090d0b" stroke="#26382c"/>
+
+  <g stroke="#39d353" fill="none" stroke-width="2">
+    <path d="M115 54 L190 97 V184 L115 227 L40 184 V97 Z"/>
+    <path d="M115 70 L176 105 V176 L115 211 L54 176 V105 Z"
+          opacity=".4"/>
+    <path d="M78 120 L100 140 L78 160 M112 160 H150"
+          stroke-width="5"/>
+  </g>
+
+  <g font-family="Consolas, monospace" font-size="13">
+
+    <text x="230" y="37" fill="#39d353" font-weight="bold">
+      goose19@developer
+    </text>
+
+    <path d="M230 48 H745" stroke="#26382c"/>
+
+    <g fill="#39d353">
+      <text x="230" y="73">Languages:</text>
+      <text x="230" y="98">Frontend:</text>
+      <text x="230" y="123">Backend:</text>
+      <text x="230" y="148">Desktop:</text>
+      <text x="230" y="173">Infrastructure:</text>
+      <text x="230" y="198">Databases:</text>
+      <text x="230" y="223">Toolchain:</text>
+      <text x="230" y="248">Focus:</text>
+    </g>
+
+    <g fill="#b4c6b8">
+      <text x="365" y="73">Python, C++, JavaScript, PHP</text>
+      <text x="365" y="98">React, Vite</text>
+      <text x="365" y="123">Flask, Django</text>
+      <text x="365" y="148">Tauri, Windows App SDK</text>
+      <text x="365" y="173">Docker, Incus, Linux</text>
+      <text x="365" y="198">SQLite, PostgreSQL, Redis</text>
+      <text x="365" y="223">Git, CMake, MSBuild, PowerShell, Bash</text>
+      <text x="365" y="248">Security, Automation, Software Engineering</text>
+    </g>
+
+    <rect x="230" y="265" width="26" height="15" fill="#0d1117"/>
+    <rect x="256" y="265" width="26" height="15" fill="#26382c"/>
+    <rect x="282" y="265" width="26" height="15" fill="#176b35"/>
+    <rect x="308" y="265" width="26" height="15" fill="#238636"/>
+    <rect x="334" y="265" width="26" height="15" fill="#39d353"/>
+    <rect x="360" y="265" width="26" height="15" fill="#80e69a"/>
+    <rect x="386" y="265" width="26" height="15" fill="#b4c6b8"/>
+    <rect x="412" y="265" width="26" height="15" fill="#e6edf3"/>
+
+  </g>
+</svg>

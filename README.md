@@ -1,16 +1,56 @@
-## Hi there 👋
 
-<!--
-**Goose19/Goose19** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<div align="center">
+  <img src="./assets/header.svg" width="100%" alt="Goose19 terminal"/>
+</div>
 
-Here are some ideas to get you started:
+### `$ whoami`
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+```yaml
+username: Goose19
+role: Software Developer
+education: Cybersecurity
+focus:
+  - Software Engineering
+  - Cybersecurity
+  - Infrastructure & DevOps
+  - Game Development
+status: Building and experimenting
+```
+
+### `$ ls -la ~/projects`
+
+| Project | Description | Stack |
+| :--- | :--- | :--- |
+| Paradox Writer Studio | Writing and worldbuilding environment | C++, WinUI 3 |
+| Party Codex | Tabletop RPG campaign management system | React, TypeScript, Tauri |
+| [Medieval Map Generator](https://github.com/Goose19/Medieval-Map-Generator) | Procedural fantasy map generator | Python |
+| LibraryServer | Self-hosted digital publishing platform | Python, Flask, SQLite |
+| Cyberpolygon | Cybersecurity training infrastructure — team project | Docker, Incus, Django |
+
+### `$ neofetch`
+
+<div align="center">
+  <img src="./assets/tech-stack.svg" width="100%" alt="Technology stack"/>
+</div>
+
+### `$ cat ~/current_tasks`
+
+- Developing desktop and web applications.
+- Building tools for writers and tabletop RPG players.
+- Automating infrastructure and deployment.
+- Exploring cybersecurity and virtualization.
+- Experimenting with local language models.
+
+### `$ git activity --summary`
+
+<div align="center">
+  <img src="./assets/stats.svg" width="100%" alt="GitHub statistics"/>
+</div>
+
+### `$ cat ~/contact.txt`
+
+[![Telegram](https://img.shields.io/badge/Telegram-Contact-0d1117?style=flat-square&logo=telegram&logoColor=39d353)](https://t.me/goosetibidoh)
+
+<div align="center">
+  <img src="./assets/footer.svg" width="100%" alt="End of terminal session"/>
+</div>

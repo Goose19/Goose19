@@ -1,0 +1,28 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="800" height="90" viewBox="0 0 800 90">
+
+  <rect x="1" y="1" width="798" height="88"
+        rx="8" fill="#090d0b" stroke="#26382c"/>
+
+  <g font-family="Consolas, monospace" font-size="13">
+
+    <text x="24" y="30" fill="#39d353">
+      goose19@github:~$ exit
+    </text>
+
+    <text x="24" y="52" fill="#799480">
+      Session terminated. Thanks for visiting.
+    </text>
+
+    <text x="24" y="73" fill="#39d353">
+      Connection closed.
+    </text>
+
+    <text x="776" y="73" font-size="11"
+          fill="#799480" text-anchor="end">
+      EXIT CODE: 0
+    </text>
+
+  </g>
+</svg>
