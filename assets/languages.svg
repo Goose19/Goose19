@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="800" height="287"
+     viewBox="0 0 800 287">
+
+  <title>Programming language distribution</title>
+
+  <rect x="1" y="1"
+        width="798" height="285"
+        rx="10"
+        fill="#090d0b"
+        stroke="#26382c"/>
+
+  <g font-family="Consolas, 'Courier New', monospace"
+     font-size="13">
+
+    <text x="26" y="30" fill="#39d353">goose19@github:~$ <tspan fill="#b4c6b8">git languages --distribution</tspan></text>
+
+    <path d="M26 45 H774" stroke="#26382c"/>
+
+    <text x="26" y="78"
+          fill="#b4c6b8">
+      Python
+    </text>
+
+    <rect x="180" y="65"
+          width="530" height="16"
+          rx="3"
+          fill="#152019"/>
+
+    <rect x="180" y="65"
+          width="386.01" height="16"
+          rx="3"
+          fill="#3572A5"/>
+
+    <text x="774" y="78"
+          text-anchor="end"
+          fill="#b4c6b8">
+      72.8%
+    </text>
+
+    <text x="26" y="110"
+          fill="#b4c6b8">
+      PHP
+    </text>
+
+    <rect x="180" y="97"
+          width="530" height="16"
+          rx="3"
+          fill="#152019"/>
+
+    <rect x="180" y="97"
+          width="60.78" height="16"
+          rx="3"
+          fill="#4F5D95"/>
+
+    <text x="774" y="110"
+          text-anchor="end"
+          fill="#b4c6b8">
+      11.5%
+    </text>
+
+    <text x="26" y="142"
+          fill="#b4c6b8">
+      JavaScript
+    </text>
+
+    <rect x="180" y="129"
+          width="530" height="16"
+          rx="3"
+          fill="#152019"/>
+
+    <rect x="180" y="129"
+          width="46.59" height="16"
+          rx="3"
+          fill="#f1e05a"/>
+
+    <text x="774" y="142"
+          text-anchor="end"
+          fill="#b4c6b8">
+      8.8%
+    </text>
+
+    <text x="26" y="174"
+          fill="#b4c6b8">
+      CSS
+    </text>
+
+    <rect x="180" y="161"
+          width="530" height="16"
+          rx="3"
+          fill="#152019"/>
+
+    <rect x="180" y="161"
+          width="28.04" height="16"
+          rx="3"
+          fill="#663399"/>
+
+    <text x="774" y="174"
+          text-anchor="end"
+          fill="#b4c6b8">
+      5.3%
+    </text>
+
+    <text x="26" y="206"
+          fill="#b4c6b8">
+      HTML
+    </text>
+
+    <rect x="180" y="193"
+          width="530" height="16"
+          rx="3"
+          fill="#152019"/>
+
+    <rect x="180" y="193"
+          width="7.57" height="16"
+          rx="3"
+          fill="#e34c26"/>
+
+    <text x="774" y="206"
+          text-anchor="end"
+          fill="#b4c6b8">
+      1.4%
+    </text>
+
+    <text x="26" y="238"
+          fill="#b4c6b8">
+      Hack
+    </text>
+
+    <rect x="180" y="225"
+          width="530" height="16"
+          rx="3"
+          fill="#152019"/>
+
+    <rect x="180" y="225"
+          width="1.01" height="16"
+          rx="3"
+          fill="#878787"/>
+
+    <text x="774" y="238"
+          text-anchor="end"
+          fill="#b4c6b8">
+      0.2%
+    </text>
+
+    <text x="26" y="271"
+          font-size="10"
+          fill="#799480">
+      PUBLIC NON-FORK REPOS / LANGUAGE BYTES / UPDATED: 2026-12-24 21:56 UTC
+    </text>
+
+  </g>
+
+</svg>
