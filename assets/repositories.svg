@@ -1,0 +1,277 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="800"
+     height="422"
+     viewBox="0 0 800 422">
+
+    <title>Public repository statistics</title>
+
+    <rect x="1" y="1"
+          width="798"
+          height="420"
+          rx="10"
+          fill="#090d0b"
+          stroke="#26382c"/>
+
+    <g font-family="Consolas, 'Courier New', monospace"
+       font-size="13">
+
+        <text x="26" y="30" fill="#39d353">
+            goose19@github:~$
+            <tspan fill="#b4c6b8">gh repo list --stats</tspan>
+        </text>
+
+        <path d="M26 45 H774"
+              stroke="#26382c"/>
+
+    <text x="26"
+          y="68"
+          fill="#799480"
+          font-size="11"
+          font-weight="normal"
+          text-anchor="start">
+        PUBLIC REPOSITORIES | Showing 5 of 5
+    </text>
+
+    <rect x="26"
+          y="82"
+          width="748"
+          height="50"
+          rx="6"
+          fill="#0d1510"
+          stroke="#26382c"/>
+
+    <text x="42"
+          y="101"
+          fill="#39d353"
+          font-size="12"
+          font-weight="bold"
+          text-anchor="start">
+        Goose19/Medieval-Map-Generator
+    </text>
+
+    <text x="756"
+          y="101"
+          fill="#58a6ff"
+          font-size="11"
+          font-weight="normal"
+          text-anchor="end">
+        Python
+    </text>
+
+    <text x="42"
+          y="120"
+          fill="#799480"
+          font-size="11"
+          font-weight="normal"
+          text-anchor="start">
+        STARS: 0   FORKS: 0   ISSUES: 0
+    </text>
+
+    <text x="756"
+          y="120"
+          fill="#799480"
+          font-size="11"
+          font-weight="normal"
+          text-anchor="end">
+        PUSH: 2026-09-26
+    </text>
+
+    <rect x="26"
+          y="140"
+          width="748"
+          height="50"
+          rx="6"
+          fill="#0d1510"
+          stroke="#26382c"/>
+
+    <text x="42"
+          y="159"
+          fill="#39d353"
+          font-size="12"
+          font-weight="bold"
+          text-anchor="start">
+        Goose19/Basic-database-program
+    </text>
+
+    <text x="756"
+          y="159"
+          fill="#58a6ff"
+          font-size="11"
+          font-weight="normal"
+          text-anchor="end">
+        Python
+    </text>
+
+    <text x="42"
+          y="178"
+          fill="#799480"
+          font-size="11"
+          font-weight="normal"
+          text-anchor="start">
+        STARS: 0   FORKS: 0   ISSUES: 0
+    </text>
+
+    <text x="756"
+          y="178"
+          fill="#799480"
+          font-size="11"
+          font-weight="normal"
+          text-anchor="end">
+        PUSH: 2026-06-29
+    </text>
+
+    <rect x="26"
+          y="198"
+          width="748"
+          height="50"
+          rx="6"
+          fill="#0d1510"
+          stroke="#26382c"/>
+
+    <text x="42"
+          y="217"
+          fill="#39d353"
+          font-size="12"
+          font-weight="bold"
+          text-anchor="start">
+        Goose19/cryptoproglabs
+    </text>
+
+    <text x="756"
+          y="217"
+          fill="#58a6ff"
+          font-size="11"
+          font-weight="normal"
+          text-anchor="end">
+        Python
+    </text>
+
+    <text x="42"
+          y="236"
+          fill="#799480"
+          font-size="11"
+          font-weight="normal"
+          text-anchor="start">
+        STARS: 0   FORKS: 0   ISSUES: 0
+    </text>
+
+    <text x="756"
+          y="236"
+          fill="#799480"
+          font-size="11"
+          font-weight="normal"
+          text-anchor="end">
+        PUSH: 2026-05-30
+    </text>
+
+    <rect x="26"
+          y="256"
+          width="748"
+          height="50"
+          rx="6"
+          fill="#0d1510"
+          stroke="#26382c"/>
+
+    <text x="42"
+          y="275"
+          fill="#39d353"
+          font-size="12"
+          font-weight="bold"
+          text-anchor="start">
+        Goose19/webdevtasks
+    </text>
+
+    <text x="756"
+          y="275"
+          fill="#58a6ff"
+          font-size="11"
+          font-weight="normal"
+          text-anchor="end">
+        PHP
+    </text>
+
+    <text x="42"
+          y="294"
+          fill="#799480"
+          font-size="11"
+          font-weight="normal"
+          text-anchor="start">
+        STARS: 0   FORKS: 0   ISSUES: 0
+    </text>
+
+    <text x="756"
+          y="294"
+          fill="#799480"
+          font-size="11"
+          font-weight="normal"
+          text-anchor="end">
+        PUSH: 2026-05-19
+    </text>
+
+    <rect x="26"
+          y="314"
+          width="748"
+          height="50"
+          rx="6"
+          fill="#0d1510"
+          stroke="#26382c"/>
+
+    <text x="42"
+          y="333"
+          fill="#39d353"
+          font-size="12"
+          font-weight="bold"
+          text-anchor="start">
+        Goose19/webdev-exam-2025-1-19483
+    </text>
+
+    <text x="756"
+          y="333"
+          fill="#58a6ff"
+          font-size="11"
+          font-weight="normal"
+          text-anchor="end">
+        JavaScript
+    </text>
+
+    <text x="42"
+          y="352"
+          fill="#799480"
+          font-size="11"
+          font-weight="normal"
+          text-anchor="start">
+        STARS: 0   FORKS: 0   ISSUES: 0
+    </text>
+
+    <text x="756"
+          y="352"
+          fill="#799480"
+          font-size="11"
+          font-weight="normal"
+          text-anchor="end">
+        PUSH: 2026-01-16
+    </text>
+
+    <path d="M26 386 H774"
+          stroke="#26382c"/>
+
+    <text x="26"
+          y="407"
+          fill="#799480"
+          font-size="11"
+          font-weight="normal"
+          text-anchor="start">
+        Source: GitHub REST API
+    </text>
+
+    <text x="774"
+          y="407"
+          fill="#799480"
+          font-size="10"
+          font-weight="normal"
+          text-anchor="end">
+        2026-12-24 22:12 UTC
+    </text>
+
+    </g>
+</svg>

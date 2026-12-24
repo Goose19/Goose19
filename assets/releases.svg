@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="800"
+     height="404"
+     viewBox="0 0 800 404">
+
+    <title>Project releases and versions</title>
+
+    <rect x="1" y="1"
+          width="798"
+          height="402"
+          rx="10"
+          fill="#090d0b"
+          stroke="#26382c"/>
+
+    <g font-family="Consolas, 'Courier New', monospace"
+       font-size="13">
+
+        <text x="26" y="30" fill="#39d353">
+            goose19@github:~$
+            <tspan fill="#b4c6b8">gh release list</tspan>
+        </text>
+
+        <path d="M26 45 H774"
+              stroke="#26382c"/>
+
+    <text x="26"
+          y="68"
+          fill="#799480"
+          font-size="11"
+          font-weight="normal"
+          text-anchor="start">
+        LATEST STABLE RELEASES / VERSION TAGS
+    </text>
+
+    <rect x="26"
+          y="82"
+          width="748"
+          height="60"
+          rx="6"
+          fill="#0d1510"
+          stroke="#26382c"/>
+
+    <text x="42"
+          y="104"
+          fill="#39d353"
+          font-size="13"
+          font-weight="bold"
+          text-anchor="start">
+        Paradox Writer Studio
+    </text>
+
+    <text x="756"
+          y="104"
+          fill="#58a6ff"
+          font-size="13"
+          font-weight="bold"
+          text-anchor="end">
+        N/A
+    </text>
+
+    <text x="42"
+          y="126"
+          fill="#799480"
+          font-size="11"
+          font-weight="normal"
+          text-anchor="start">
+        Public release data unavailable
+    </text>
+
+    <text x="756"
+          y="126"
+          fill="#799480"
+          font-size="10"
+          font-weight="normal"
+          text-anchor="end">
+        N/A
+    </text>
+
+    <rect x="26"
+          y="150"
+          width="748"
+          height="60"
+          rx="6"
+          fill="#0d1510"
+          stroke="#26382c"/>
+
+    <text x="42"
+          y="172"
+          fill="#39d353"
+          font-size="13"
+          font-weight="bold"
+          text-anchor="start">
+        Party Codex
+    </text>
+
+    <text x="756"
+          y="172"
+          fill="#58a6ff"
+          font-size="13"
+          font-weight="bold"
+          text-anchor="end">
+        N/A
+    </text>
+
+    <text x="42"
+          y="194"
+          fill="#799480"
+          font-size="11"
+          font-weight="normal"
+          text-anchor="start">
+        Public release data unavailable
+    </text>
+
+    <text x="756"
+          y="194"
+          fill="#799480"
+          font-size="10"
+          font-weight="normal"
+          text-anchor="end">
+        N/A
+    </text>
+
+    <rect x="26"
+          y="218"
+          width="748"
+          height="60"
+          rx="6"
+          fill="#0d1510"
+          stroke="#26382c"/>
+
+    <text x="42"
+          y="240"
+          fill="#39d353"
+          font-size="13"
+          font-weight="bold"
+          text-anchor="start">
+        Medieval Map Generator
+    </text>
+
+    <text x="756"
+          y="240"
+          fill="#58a6ff"
+          font-size="13"
+          font-weight="bold"
+          text-anchor="end">
+        Prototype
+    </text>
+
+    <text x="42"
+          y="262"
+          fill="#799480"
+          font-size="11"
+          font-weight="normal"
+          text-anchor="start">
+        Alpha 0.2
+    </text>
+
+    <text x="756"
+          y="262"
+          fill="#799480"
+          font-size="10"
+          font-weight="normal"
+          text-anchor="end">
+        RELEASE / 2026-09-06
+    </text>
+
+    <rect x="26"
+          y="286"
+          width="748"
+          height="60"
+          rx="6"
+          fill="#0d1510"
+          stroke="#26382c"/>
+
+    <text x="42"
+          y="308"
+          fill="#39d353"
+          font-size="13"
+          font-weight="bold"
+          text-anchor="start">
+        Cyberpolygon
+    </text>
+
+    <text x="756"
+          y="308"
+          fill="#58a6ff"
+          font-size="13"
+          font-weight="bold"
+          text-anchor="end">
+        N/A
+    </text>
+
+    <text x="42"
+          y="330"
+          fill="#799480"
+          font-size="11"
+          font-weight="normal"
+          text-anchor="start">
+        Public release data unavailable
+    </text>
+
+    <text x="756"
+          y="330"
+          fill="#799480"
+          font-size="10"
+          font-weight="normal"
+          text-anchor="end">
+        N/A
+    </text>
+
+    <path d="M26 368 H774"
+          stroke="#26382c"/>
+
+    <text x="26"
+          y="389"
+          fill="#799480"
+          font-size="11"
+          font-weight="normal"
+          text-anchor="start">
+        Release and version monitor
+    </text>
+
+    <text x="774"
+          y="389"
+          fill="#799480"
+          font-size="10"
+          font-weight="normal"
+          text-anchor="end">
+        2026-12-24 22:12 UTC
+    </text>
+
+    </g>
+</svg>
