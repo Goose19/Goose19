@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="800" height="340" viewBox="0 0 800 340">
+
+  <title>Project process monitor</title>
+  <desc>HTOP-inspired development activity monitor.</desc>
+
+  <defs>
+
+    <!-- Process row background -->
+    <rect id="process-row"
+          width="748" height="27"
+          rx="2"
+          fill="#0d1510"/>
+
+    <!-- Function key background -->
+    <rect id="function-key"
+          width="119" height="23"
+          rx="2"
+          fill="#12281a"/>
+
+  </defs>
+
+  <!-- Terminal background -->
+  <rect x="1" y="1"
+        width="798" height="338"
+        rx="10"
+        fill="#090d0b"
+        stroke="#26382c"/>
+
+  <g font-family="Consolas, 'Courier New', monospace"
+     font-size="13">
+
+    <!-- Terminal command -->
+    <text x="26" y="30" fill="#39d353">
+      goose19@github:~$
+      <tspan fill="#b4c6b8">htop --projects</tspan>
+    </text>
+
+    <path d="M26 45 H774" stroke="#26382c"/>
+
+    <!-- Process summary -->
+    <text x="26" y="70" fill="#799480">
+      Tasks: <tspan fill="#39d353">4</tspan>
+      | Developer environment:
+      <tspan fill="#39d353">ACTIVE</tspan>
+    </text>
+
+    <!-- Table header -->
+    <rect x="26" y="88"
+          width="748" height="26"
+          rx="3"
+          fill="#39d353"/>
+
+    <g fill="#090d0b" font-weight="bold">
+      <text x="40" y="105">PID</text>
+      <text x="112" y="105">PROCESS</text>
+      <text x="365" y="105">TYPE</text>
+      <text x="570" y="105">STATUS</text>
+    </g>
+
+    <!-- Paradox Writer Studio -->
+    <g transform="translate(26 120)">
+
+      <use href="#process-row"/>
+
+      <text x="14" y="18" fill="#799480">
+        1001
+      </text>
+
+      <text x="86" y="18" fill="#b4c6b8">
+        ParadoxWriterStudio
+      </text>
+
+      <text x="339" y="18" fill="#799480">
+        Desktop
+      </text>
+
+      <text x="544" y="18" fill="#39d353">
+        DEVELOPMENT
+      </text>
+
+    </g>
+
+    <!-- Party Codex -->
+    <g transform="translate(26 149)">
+
+      <text x="14" y="18" fill="#799480">
+        1002
+      </text>
+
+      <text x="86" y="18" fill="#b4c6b8">
+        PartyCodex
+      </text>
+
+      <text x="339" y="18" fill="#799480">
+        Desktop / Web
+      </text>
+
+      <text x="544" y="18" fill="#39d353">
+        DEVELOPMENT
+      </text>
+
+    </g>
+
+    <!-- Medieval Map Generator -->
+    <g transform="translate(26 178)">
+
+      <use href="#process-row"/>
+
+      <text x="14" y="18" fill="#799480">
+        1003
+      </text>
+
+      <text x="86" y="18" fill="#b4c6b8">
+        MedievalMapGenerator
+      </text>
+
+      <text x="339" y="18" fill="#799480">
+        Utility
+      </text>
+
+      <text x="544" y="18" fill="#e3b341">
+        MAINTENANCE
+      </text>
+
+    </g>
+
+    <!-- Cyberpolygon -->
+    <g transform="translate(26 207)">
+
+      <text x="14" y="18" fill="#799480">
+        1004
+      </text>
+
+      <text x="86" y="18" fill="#b4c6b8">
+        Cyberpolygon
+      </text>
+
+      <text x="339" y="18" fill="#799480">
+        Infrastructure
+      </text>
+
+      <text x="544" y="18" fill="#58a6ff">
+        TEAM PROJECT
+      </text>
+
+    </g>
+
+    <!-- Status message -->
+    <path d="M26 247 H774" stroke="#26382c"/>
+
+    <text x="26" y="270"
+          font-size="12"
+          fill="#799480">
+      [ OK ] All project processes loaded.
+    </text>
+
+    <!-- HTOP function keys -->
+    <g font-size="11"
+       fill="#39d353"
+       text-anchor="middle">
+
+      <g transform="translate(26 299)">
+        <use href="#function-key"/>
+        <text x="59.5" y="15">F1 Help</text>
+      </g>
+
+      <g transform="translate(151 299)">
+        <use href="#function-key"/>
+        <text x="59.5" y="15">F2 Setup</text>
+      </g>
+
+      <g transform="translate(276 299)">
+        <use href="#function-key"/>
+        <text x="59.5" y="15">F3 Search</text>
+      </g>
+
+      <g transform="translate(401 299)">
+        <use href="#function-key"/>
+        <text x="59.5" y="15">F5 Tree</text>
+      </g>
+
+      <g transform="translate(526 299)">
+        <use href="#function-key"/>
+        <text x="59.5" y="15">F6 Sort</text>
+      </g>
+
+      <g transform="translate(651 299)">
+        <use href="#function-key"/>
+        <text x="59.5" y="15">F10 Quit</text>
+      </g>
+    </g>
+  </g>
+</svg>

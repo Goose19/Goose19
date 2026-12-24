@@ -3,52 +3,58 @@
   <img src="./assets/header.svg" width="100%" alt="Goose19 terminal"/>
 </div>
 
-### `$ whoami`
+<div align="center">
+  <img src="./assets/profile.svg" width="100%" alt="Developer profile"/>
+</div>
 
-```yaml
-username: Goose19
-role: Software Developer
-education: Cybersecurity
-focus:
-  - Software Engineering
-  - Cybersecurity
-  - Infrastructure
-  - Game Development
-status: Building and experimenting
-```
-
-### `$ ls -la ~/projects`
-
-| Project | Description | Stack |
-| :--- | :--- | :--- |
-| Paradox Writer Studio | Writing and worldbuilding environment | C++, WinUI 3 |
-| Party Codex | Tabletop RPG campaign management system | React, TypeScript, Tauri |
-| [Medieval Map Generator](https://github.com/Goose19/Medieval-Map-Generator) | Procedural fantasy map generator | Python |
-| Cyberpolygon | Cybersecurity training infrastructure — team project | Docker, Incus, Django |
-
-### `$ neofetch`
+<div align="center">
+  <img src="./assets/projects.svg" width="100%" alt="Developer projects"/>
+</div>
 
 <div align="center">
   <img src="./assets/tech-stack.svg" width="100%" alt="Technology stack"/>
 </div>
 
-### `$ cat ~/current_tasks`
-
-- Developing desktop and web applications.
-- Building tools for writers and tabletop RPG players.
-- Automating infrastructure and deployment.
-- Exploring cybersecurity and virtualization.
-- Experimenting with local language models.
-
-### `$ git activity --summary`
-
 <div align="center">
-  <img src="./assets/stats.svg" width="100%" alt="GitHub statistics"/>
+  <img src="./assets/processes.svg" width="100%" alt="Project process monitor"/>
 </div>
 
-### `$ cat ~/contact.txt`
 
-[![Telegram](https://img.shields.io/badge/Telegram-Contact-0d1117?style=flat-square&logo=telegram&logoColor=39d353)](https://t.me/goosetibidoh)
+<div align="center">
+  <img src="./assets/stats.svg"
+       width="100%"
+       alt="GitHub statistics"/>
+</div>
+
+<div align="center">
+  <img src="./assets/activity.svg"
+       width="100%"
+       alt="GitHub contribution calendar"/>
+</div>
+
+<div align="center">
+  <img src="./assets/languages.svg"
+       width="100%"
+       alt="Programming language distribution"/>
+</div>
+
+
+
+<div align="center">
+  <img src="./assets/contacts.svg" width="100%" alt="Contact directory"/>
+</div>
+
+<div align="center">
+  <a href="https://github.com/Goose19">
+    <img src="./assets/github-button.svg" width="100%" alt="Connect via GitHub"/>
+  </a>
+</div>
+
+<div align="center">
+  <a href="https://t.me/goosetibidoh">
+    <img src="./assets/telegram-button.svg" width="100%" alt="Connect via Telegram"/>
+  </a>
+</div>
 
 <div align="center">
   <img src="./assets/footer.svg" width="100%" alt="End of terminal session"/>

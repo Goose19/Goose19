@@ -1,0 +1,52 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="800" height="260" viewBox="0 0 800 260">
+
+  <title>Developer profile</title>
+
+  <!-- Terminal background -->
+  <rect x="1" y="1" width="798" height="258"
+        rx="10" fill="#090d0b" stroke="#26382c"/>
+
+  <g font-family="Consolas, 'Courier New', monospace"
+     font-size="13">
+
+    <!-- Terminal command -->
+    <text x="26" y="30" fill="#39d353">
+      goose19@github:~$
+      <tspan fill="#b4c6b8">whoami</tspan>
+    </text>
+
+    <path d="M26 45 H774" stroke="#26382c"/>
+
+    <!-- Profile labels -->
+    <g fill="#39d353">
+      <text x="26" y="70">Username:</text>
+      <text x="26" y="93">Role:</text>
+      <text x="26" y="116">Education:</text>
+      <text x="26" y="139">Primary focus:</text>
+      <text x="26" y="162">Secondary focus:</text>
+      <text x="26" y="185">Interests:</text>
+      <text x="26" y="208">Status:</text>
+    </g>
+
+    <!-- Profile values -->
+    <g fill="#b4c6b8">
+      <text x="180" y="70">Goose19</text>
+      <text x="180" y="93">Software Developer</text>
+      <text x="180" y="116">Cybersecurity</text>
+      <text x="180" y="139">Software Engineering</text>
+      <text x="180" y="162">Infrastructure / DevOps</text>
+      <text x="180" y="185">Game Development / Artificial Intelligence</text>
+      <text x="180" y="208">Building and experimenting</text>
+    </g>
+
+    <!-- Status message -->
+    <text x="26" y="242"
+          font-size="11" fill="#799480">
+      [ OK ] User profile loaded.
+    </text>
+
+  </g>
+
+</svg>

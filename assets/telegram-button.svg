@@ -1,0 +1,81 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="800" height="70" viewBox="0 0 800 70">
+
+  <title>Connect via Telegram</title>
+
+  <!-- Button background -->
+  <rect x="1" y="1"
+        width="798" height="68"
+        rx="8"
+        fill="#090d0b"
+        stroke="#26382c"/>
+
+  <!-- Telegram logo -->
+  <g transform="translate(26 19) scale(1.33)"
+     fill="#39d353">
+
+    <path d="M12 0C5.373 0 0 5.373 0 12
+             s5.373 12 12 12
+             12-5.373 12-12S18.627 0 12 0Z"/>
+
+    <path fill="#090d0b"
+          d="M5.2 11.7L18.6 6.5
+             c.62-.23 1.16.15.96 1.08
+             l-2.28 10.74
+             c-.17.76-.62.94-1.26.58
+             l-3.48-2.57-1.68 1.62
+             c-.19.19-.35.35-.72.35
+             l.26-3.55 6.46-5.84
+             c.28-.25-.06-.39-.44-.14
+             l-7.98 5.02-3.44-1.08
+             c-.75-.23-.76-.75.2-1.01Z"/>
+
+  </g>
+
+  <g font-family="Consolas, 'Courier New', monospace">
+
+    <!-- Service name -->
+    <text x="80" y="29"
+          font-size="15"
+          font-weight="bold"
+          fill="#39d353">
+      TELEGRAM
+    </text>
+
+    <!-- Service address -->
+    <text x="80" y="49"
+          font-size="12"
+          fill="#b4c6b8">
+      t.me/goosetibidoh
+    </text>
+
+    <!-- Connection button -->
+    <rect x="630" y="19"
+          width="116" height="32"
+          rx="4"
+          fill="#12281a"
+          stroke="#26382c"/>
+
+    <text x="688" y="39"
+          font-size="12"
+          text-anchor="middle"
+          fill="#39d353">
+      [ CONNECT ]
+    </text>
+
+  </g>
+
+  <!-- External link icon -->
+  <g stroke="#39d353"
+     stroke-width="1.5"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     fill="none">
+
+    <path d="M760 41 L772 29"/>
+    <path d="M763 29 H772 V38"/>
+
+  </g>
+
+</svg>
