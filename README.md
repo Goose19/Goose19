@@ -12,7 +12,7 @@ education: Cybersecurity
 focus:
   - Software Engineering
   - Cybersecurity
-  - Infrastructure & DevOps
+  - Infrastructure
   - Game Development
 status: Building and experimenting
 ```
@@ -24,7 +24,6 @@ status: Building and experimenting
 | Paradox Writer Studio | Writing and worldbuilding environment | C++, WinUI 3 |
 | Party Codex | Tabletop RPG campaign management system | React, TypeScript, Tauri |
 | [Medieval Map Generator](https://github.com/Goose19/Medieval-Map-Generator) | Procedural fantasy map generator | Python |
-| LibraryServer | Self-hosted digital publishing platform | Python, Flask, SQLite |
 | Cyberpolygon | Cybersecurity training infrastructure — team project | Docker, Incus, Django |
 
 ### `$ neofetch`
