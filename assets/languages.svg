@@ -28,14 +28,14 @@
           fill="#152019"/>
 
     <rect x="180" y="65"
-          width="386.01" height="16"
+          width="395.13" height="16"
           rx="3"
           fill="#3572A5"/>
 
     <text x="774" y="78"
           text-anchor="end"
           fill="#b4c6b8">
-      72.8%
+      74.6%
     </text>
 
     <text x="26" y="110"
@@ -49,14 +49,14 @@
           fill="#152019"/>
 
     <rect x="180" y="97"
-          width="60.78" height="16"
+          width="56.93" height="16"
           rx="3"
           fill="#4F5D95"/>
 
     <text x="774" y="110"
           text-anchor="end"
           fill="#b4c6b8">
-      11.5%
+      10.7%
     </text>
 
     <text x="26" y="142"
@@ -70,14 +70,14 @@
           fill="#152019"/>
 
     <rect x="180" y="129"
-          width="46.59" height="16"
+          width="43.64" height="16"
           rx="3"
           fill="#f1e05a"/>
 
     <text x="774" y="142"
           text-anchor="end"
           fill="#b4c6b8">
-      8.8%
+      8.2%
     </text>
 
     <text x="26" y="174"
@@ -91,14 +91,14 @@
           fill="#152019"/>
 
     <rect x="180" y="161"
-          width="28.04" height="16"
+          width="26.26" height="16"
           rx="3"
           fill="#663399"/>
 
     <text x="774" y="174"
           text-anchor="end"
           fill="#b4c6b8">
-      5.3%
+      5.0%
     </text>
 
     <text x="26" y="206"
@@ -112,14 +112,14 @@
           fill="#152019"/>
 
     <rect x="180" y="193"
-          width="7.57" height="16"
+          width="7.09" height="16"
           rx="3"
           fill="#e34c26"/>
 
     <text x="774" y="206"
           text-anchor="end"
           fill="#b4c6b8">
-      1.4%
+      1.3%
     </text>
 
     <text x="26" y="238"
@@ -133,7 +133,7 @@
           fill="#152019"/>
 
     <rect x="180" y="225"
-          width="1.01" height="16"
+          width="0.95" height="16"
           rx="3"
           fill="#878787"/>
 
@@ -146,7 +146,7 @@
     <text x="26" y="271"
           font-size="10"
           fill="#799480">
-      PUBLIC NON-FORK REPOS / LANGUAGE BYTES / UPDATED: 2026-12-24 22:30 UTC
+      PUBLIC NON-FORK REPOS / LANGUAGE BYTES / UPDATED: 2026-12-25 09:57 UTC
     </text>
 
   </g>
